@@ -1,0 +1,272 @@
+/* src/app/login/login.component.scss */
+
+@import url('https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap');
+
+:host {
+  display: block; // Ensure the component takes up space
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  width: 100vw;
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: #1A2630;
+  position: relative;
+  overflow: hidden;
+}
+
+.bike-bg {
+  position: absolute;
+  top: 60px;
+  left: -35%;
+  z-index: 1;
+  width: 1500px;
+  height: auto;
+  opacity: 0.2;
+  pointer-events: none;
+}
+.logo {
+  position: absolute;
+  top: 10px;
+  left: -10%;
+  z-index: 2;
+  img {
+    width: 1200px;
+    height: auto;
+  }
+}
+.circle {
+  position: absolute;
+  left: -30%;
+  top: 10%;
+  width: 1500px;
+  height: 1500px;
+  background: #205073;
+  border-radius: 50%;
+  z-index: 0;
+}
+.container {
+  position: absolute;
+  right: 5%;
+  top: 35%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.title {
+  color: #fff;
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 36px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 30px;
+  width: 500px;
+  max-width: 90vw;
+}
+.input-field {
+  padding: 18px 20px;
+  border: none;
+  border-radius: 16px;
+  background: #545d65;
+  color: #fff;
+  font-size: 20px;
+  font-family: inherit;
+  outline: none;
+  transition: background 0.2s;
+  &::placeholder {
+    color: #c1c1c1;
+    font-size: 18px;
+  }
+}
+.login-btn {
+  padding: 16px 0;
+  width: 500px;
+  max-width: 80vw;
+  border: none;
+  border-radius: 18px;
+  background: #1671B7;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  &:hover {
+    background: #125a91;
+  }
+}
+
+.link-row { 
+  display: flex; 
+  gap: 12px; 
+  justify-content: center; 
+  align-items: center; 
+  margin-top: 20px; 
+}
+
+/* iOS-style link/pill for admin/driver */
+.ios-link {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+  transition: background .14s ease, transform .08s ease, box-shadow .14s ease;
+  font-family: inherit;
+  font-size: 15px;
+  &:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    text-decoration: none;
+  }
+  &:active {
+    transform: translateY(-1px) scale(0.995);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+  }
+}
+
+/* --- MODAL STYLING --- */
+#customOverlay {
+    background-color: rgba(0,0,0,0.7); 
+    display: none; // Controlled by *ngIf in the template, but this is a fallback
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    
+    &.visible {
+        display: flex;
+        > div {
+            transform: translateY(0);
+        }
+    }
+
+    > div {
+        background-color: #732026; 
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        max-width: 350px;
+        width: 90%;
+        text-align: center;
+        transition: transform 0.3s ease;
+        transform: translateY(-50px);
+
+        h3 {
+            color: #fff;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #c1c1c1;
+            margin-bottom: 25px;
+        }
+
+        .flex button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            background-color: #1671B7; 
+            color: white;
+            border: none;
+            width: 100%;
+            &:hover {
+                background-color: #125a91;
+            }
+        }
+    }
+}
+
+/* --- Media Queries --- */
+
+@media (max-width: 900px) {
+  .container {
+    right: 5%;
+    top: 15%;
+  }
+  .circle {
+    width: 500px;
+    height: 500px;
+    left: -35%;
+    top: -17%;
+  }
+  .logo img {
+    width: 90px;
+  }
+  .bike-bg {
+    width: 70vw;
+  }
+}
+@media (max-width: 600px) {
+  .title {
+    font-size: 32px;
+  }
+  .container {
+    top: 10%;
+  }
+  .circle {
+    width: 300px;
+    height: 300px;
+    left: -55%;
+    top: -35%;
+  }
+  .logo img {
+    width: 60px;
+  }
+  .bike-bg {
+    width: 50vw;
+  }
+}
+
+/* Primary Mobile/Android Responsiveness (768px and below) */
+@media (max-width: 768px) {
+  body {
+    overflow-y: auto; 
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .bike-bg, .logo, .circle {
+    display: none;
+  }
+
+  .container {
+    position: static; 
+    top: auto;
+    right: auto;
+    width: 90%; 
+    max-width: 400px; 
+    margin: 40px auto; 
+    padding-top: 50px; 
+    align-items: stretch; 
+  }
+
+  .title {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+  
+  .input-group, .login-btn {
+    width: 100%;
+    max-width: none; 
+  }
+}

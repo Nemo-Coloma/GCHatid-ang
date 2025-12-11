@@ -1,0 +1,38 @@
+<div id="infoModal" class="modal-overlay">
+  <div class="modal-content">
+    
+    <div class="card">
+      <div class="card-header">Pick-up</div>
+      <hr>
+      <ul class="card-list">
+        <li><span class="check">&#10003;</span> On Gordon College</li>
+        <li><span class="check">&#10003;</span> On Gordon College Annex</li>
+        <li><span class="cross">&#10007;</span> Outside School Campus</li>
+      </ul>
+      <button class="card-btn" (click)="navigateTo('Pickup')">Get Rider</button>
+    </div>
+    
+    <div class="card">
+      <div class="card-header">Choose Location</div>
+      <hr>
+      <ul class="card-list">
+        <li><span class="check">&#10003;</span> Near Gordon College</li>
+        <li><span class="check">&#10003;</span> Near Gordon College Annex</li>
+        <li><span class="cross">&#10007;</span> Far location between campus</li>
+      </ul>
+      <button class="card-btn" (click)="navigateTo('location')">Open Map for Location</button>
+    </div>
+    
+    <div class="card">
+      <div class="card-header">GC Pahatid</div>
+      <hr>
+      <ul class="card-list">
+        <li><span class="check">&#10003;</span> Can be carried by motorcycle</li>
+        <li><span class="check">&#10003;</span> Must not be bigger than a helmet</li>
+        <li><span class="cross">&#10007;</span> Oversized and 5kg Overweight</li>
+      </ul>
+      <button class="card-btn" (click)="navigateTo('pahatid')">Pahatid Gamit</button>
+    </div>
+    
+  </div>
+</div>
